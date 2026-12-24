@@ -62,43 +62,52 @@ document.querySelectorAll(".sectie, .project").forEach((onderdeel) => {
 // De info die in de pop-up komt te staan
 const projecten = {
   kiosk: {
-    titel: "Kiosk POS System",
-    soort: "E-commerce & Management • 2025",
-    omschrijving: "Een geavanceerd kassasysteem (POS) ontworpen voor winkels en kiosken. Dit project omvat een volledige klant-interface voor bestellingen gekoppeld aan een krachtig admin-panel voor voorraad- en orderbeheer.",
+    titel: "Kiosk Happy Herbivore",
+    soort: "Bestelzuil",
+    wanneer: "24 februari – 11 maart 2026",
+    gemaakt: "Samen met Walid",
+    voorWie: "Gasten van een vegetarisch restaurant",
+    omschrijving: "Een bestelzuil voor het restaurant Happy Herbivore. Je kiest zelf je eten op het scherm en rekent je bestelling af. Is je bestelling gelukt? Dan krijg je een bonnetje met je nummer en wat je hebt besteld.",
     punten: [
-      "Dynamisch product- en categoriebeheer",
-      "Real-time orderstatus monitoring",
-      "Administratief dashboard met statistieken",
-      "Responsieve interface voor tablets en desktop",
-      "PDO Prepared statements voor database veiligheid",
+      "Kiezen tussen hier eten en meenemen",
+      "Producten bekijken per categorie",
+      "Een winkelmand waarin je het aantal kunt aanpassen",
+      "Een bonnetje met je nummer en je bestelling",
+      "Bestellingen worden opgeslagen in een database",
+      "In het Nederlands en Engels",
     ],
     live: "https://u240787.gluwebsite.nl/kiosk/",
     fotos: ["img/kiosk-1.jpg", "img/kiosk-2.jpg", "img/kiosk-3.jpg"],
   },
   chat: {
-    titel: "SA Real-time Chat",
-    soort: "Full-stack WebSockets • 2025",
-    omschrijving: "Een moderne chat-applicatie die gebruik maakt van WebSockets voor instant messaging. Het platform ondersteunt meerdere kamers en biedt een vloeiende ervaring zonder dat de pagina ververst hoeft te worden.",
+    titel: "SA Chat",
+    soort: "Chat-app",
+    wanneer: "24 maart – 17 april 2026",
+    gemaakt: "Alleen",
+    voorWie: "Mensen die online met elkaar willen praten",
+    omschrijving: "Een chat-app in je browser. Stuur je een bericht, dan ziet de ander het meteen. Je hoeft de pagina niet opnieuw te laden.",
     punten: [
-      "Low-latency real-time communicatie",
-      "Room-based chat architecture",
-      "Gebruikersidentificatie en status",
-      "Event-driven server architectuur",
-      "Modern, donker thema design",
+      "Privéberichten sturen naar iemand die online is",
+      "Een lijst met wie er online is",
+      "Kiezen uit vier kleurthema's",
+      "De letters groter of kleiner maken",
     ],
     live: "https://sa-chat-pi7y.onrender.com/",
     fotos: ["img/sa-chat-1.jpg", "img/sa-chat-2.jpg", "img/sa-chat-3.jpg", "img/sa-chat-4.jpg", "img/sa-chat-5.jpg"],
   },
   festival: {
-    titel: "U Festival PWA",
-    soort: "Interactive Event App • 2025",
-    omschrijving: "Een uitgebreide festival-app voor Utrechtse evenementen. De focus ligt op gebruiksvriendelijkheid en snelheid, met een volledig interactief blokkenschema en meertalige ondersteuning voor internationale bezoekers.",
+    titel: "U Festival",
+    soort: "Festival-app",
+    wanneer: "9 mei – 7 juni 2026",
+    gemaakt: "Alleen",
+    voorWie: "Bezoekers van een festival in Utrecht",
+    omschrijving: "Een app voor bezoekers van een festival in Utrecht. Je ziet wie er optreedt, hoe laat en waar. Het is een website die je ook als app op je telefoon kunt zetten.",
     punten: [
-      "Interactief blokkenschema (drag/scroll)",
-      "Persoonlijk programma maker",
-      "Meertaligheid (Nederlands & Engels)",
-      "Progressive Web App (PWA) mogelijkheden",
-      "Geoptimaliseerd voor mobiel gebruik",
+      "Een programma met alle artiesten en tijden",
+      "Je favoriete artiesten bewaren",
+      "Een plattegrond waarop je kunt inzoomen",
+      "Een lichte en een donkere versie",
+      "In het Nederlands en Engels",
     ],
     live: "https://ufestival-rpa4.onrender.com/",
     fotos: ["img/u-festival-1.jpg", "img/u-festival-2.jpg", "img/u-festival-3.jpg", "img/u-festival-4.jpg"],
@@ -142,6 +151,9 @@ function openPopup(naam) {
 
   document.querySelector("#popup-titel").textContent = project.titel;
   document.querySelector("#popup-soort").textContent = project.soort;
+  document.querySelector("#popup-wanneer").textContent = project.wanneer;
+  document.querySelector("#popup-gemaakt").textContent = project.gemaakt;
+  document.querySelector("#popup-voorwie").textContent = project.voorWie;
   document.querySelector("#popup-omschrijving").textContent = project.omschrijving;
   document.querySelector("#popup-live").href = project.live;
 
