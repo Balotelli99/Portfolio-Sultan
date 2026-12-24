@@ -83,7 +83,7 @@ button:focus-visible {
   color: var(--goud);
 }
 
-/* Kleine gouden tekst boven een titel, zoals "01 // OVER MIJ" */
+/* Kleine gouden tekst boven een titel */
 .label {
   display: block;
   margin-bottom: 16px;
@@ -158,7 +158,7 @@ button:focus-visible {
   transition: color 0.3s;
 }
 
-/* "actief" is het onderdeel dat je nu ziet. JavaScript zet dit erop. */
+/* "actief" is de pagina waar je nu bent */
 .menu a.actief {
   color: var(--goud);
 }
@@ -601,6 +601,66 @@ button:focus-visible {
   gap: 12px;
 }
 
+/* ==================== PROJECTEN IN HET KORT (HOME) ==================== */
+.werk {
+  min-height: 0;
+}
+
+.werk-kop {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.werk-kaarten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}
+
+.werk-kaart {
+  overflow: hidden;
+  border: 1px solid rgba(217, 181, 102, 0.2);
+  border-radius: 24px;
+  background: rgba(74, 20, 35, 0.6);
+}
+
+.werk-kaart:hover {
+  border-color: var(--goud);
+}
+
+.werk-kaart img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.werk-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  color: var(--tekst);
+}
+
+.werk-tekst .jaar {
+  font-family: var(--letter-code);
+}
+
+.werk-tekst strong {
+  color: var(--creme);
+  font-family: var(--letter-titel);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.werk-knop {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+
 /* ==================== PROJECTEN ==================== */
 .projecten {
   padding: 160px 24px;
@@ -622,6 +682,7 @@ button:focus-visible {
 }
 
 .project {
+  scroll-margin-top: 120px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
@@ -712,7 +773,7 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.project h3 {
+.project h2 {
   margin-bottom: 24px;
   font-family: var(--letter-titel);
   font-size: clamp(2rem, 4vw, 3.5rem);
@@ -881,11 +942,15 @@ button:focus-visible {
   background: rgba(217, 181, 102, 0.12);
 }
 
+/* ==================== ONDERKANT ==================== */
+.voet {
+  padding: 0 40px 60px;
+}
+
 .onderkant {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 120px;
   padding-top: 40px;
   border-top: 1px solid rgba(250, 243, 231, 0.05);
   color: var(--tekst);
@@ -1229,6 +1294,10 @@ button:focus-visible {
 
   .sectie {
     padding: 120px 20px;
+  }
+
+  .voet {
+    padding: 0 20px 40px;
   }
 
   .over-mij-kolommen,
