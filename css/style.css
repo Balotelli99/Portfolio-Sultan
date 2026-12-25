@@ -345,6 +345,12 @@ button:focus-visible {
   line-height: 1.8;
 }
 
+/* Ruimte onder de titel op de privacypagina */
+.privacy {
+  max-width: 700px;
+  margin-top: 40px;
+}
+
 .github-knop {
   display: inline-flex;
   align-items: center;
