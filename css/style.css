@@ -32,13 +32,8 @@ body {
   line-height: 1.5;
 }
 
-img,
-svg {
+img {
   display: block;
-}
-
-svg {
-  flex-shrink: 0;
 }
 
 ul {
@@ -408,10 +403,6 @@ button:focus-visible {
   transition: all 0.3s ease;
 }
 
-.github-knop svg {
-  color: var(--goud);
-}
-
 .github-knop:hover {
   border-color: rgba(217, 181, 102, 0.4);
   background: rgba(217, 181, 102, 0.12);
@@ -447,18 +438,6 @@ button:focus-visible {
   border: 1px solid rgba(217, 181, 102, 0.12);
   border-radius: 16px;
   background: rgba(74, 20, 35, 0.6);
-}
-
-.kaart-icoon {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(217, 181, 102, 0.1);
-  color: var(--goud);
 }
 
 .kaart-label {
@@ -519,10 +498,6 @@ button:focus-visible {
   padding: 140px 40px;
 }
 
-.skills svg {
-  color: var(--goud);
-}
-
 .skills-kop {
   margin-bottom: 56px;
 }
@@ -548,7 +523,7 @@ button:focus-visible {
 }
 
 .skill-kaart h3 {
-  margin: 20px 0 6px;
+  margin: 0 0 6px;
   font-family: var(--letter-titel);
   font-size: 1.75rem;
   font-weight: 600;
@@ -871,16 +846,6 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 14px;
-}
-
-.contact-icoon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 16px;
-  background: rgba(217, 181, 102, 0.12);
-  color: var(--goud);
 }
 
 .contact-regels {
@@ -1245,6 +1210,7 @@ button:focus-visible {
   .menu-knop {
     display: block;
     padding: 8px;
+    font-size: 1.4rem;
     color: var(--goud);
   }
 
