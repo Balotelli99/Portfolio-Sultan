@@ -120,7 +120,8 @@ button:focus-visible {
 
 .menu-balk {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 40px;
   align-items: center;
   width: 100%;
   max-width: min(1200px, 100%);
@@ -131,13 +132,6 @@ button:focus-visible {
   transition: all 0.5s ease-out;
 }
 
-.logo {
-  font-family: var(--letter-titel);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
 .menu-links {
   display: flex;
   align-items: center;
@@ -146,9 +140,9 @@ button:focus-visible {
 
 .menu-links a {
   position: relative;
-  padding: 8px 16px;
-  color: var(--tekst);
-  font-size: 0.85rem;
+  padding: 10px 18px;
+  color: var(--creme);
+  font-size: 1.15rem;
   font-weight: 500;
   transition: color 0.3s;
 }
@@ -171,6 +165,11 @@ button:focus-visible {
 }
 
 /* Als je scrolt wordt het menu een klein rond balkje */
+/* Ook na het scrollen blijft het menu links */
+.menu.gescrold {
+  justify-content: flex-start;
+}
+
 .menu.gescrold .menu-balk {
   width: fit-content;
   max-width: 500px;
@@ -180,10 +179,6 @@ button:focus-visible {
   background: rgba(74, 20, 35, 0.3);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(217, 181, 102, 0.05);
   backdrop-filter: blur(20px);
-}
-
-.menu.gescrold .logo {
-  display: none;
 }
 
 .menu-knop,
@@ -202,55 +197,53 @@ button:focus-visible {
   overflow: hidden;
 }
 
-.gloed-links {
-  top: 10%;
-  left: 10%;
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, rgba(217, 181, 102, 0.08) 0%, transparent 70%);
-}
-
-.gloed-rechts {
-  right: 10%;
-  bottom: 10%;
-  width: 35vw;
-  height: 35vw;
-  background: radial-gradient(circle, rgba(160, 40, 70, 0.05) 0%, transparent 70%);
-}
-
 .hero-inhoud {
   position: relative;
   z-index: 10;
   text-align: center;
 }
 
-.hero-label-rij {
-  animation: omhoog 0.6s backwards;
+/* Je hele foto, met ronde hoeken */
+.hero-foto {
+  width: 240px;
+  height: auto;
+  margin: 0 auto 24px;
+  border: 1px solid rgba(217, 181, 102, 0.12);
+  border-radius: 32px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
 }
 
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 40px;
-  padding: 8px 24px;
-  border: 1px solid rgba(217, 181, 102, 0.15);
-  border-radius: 100px;
-  background: rgba(217, 181, 102, 0.05);
-  color: var(--goud);
-  font-family: var(--letter-code);
-  font-size: 0.75rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
+/* Op een groot scherm staat de foto rechts naast de tekst */
+@media (min-width: 900px) {
+  .hero-inhoud {
+    display: grid;
+    grid-template-columns: 1fr min(440px, 40%);
+    column-gap: 48px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .hero-inhoud > * {
+    grid-column: 1;
+  }
+
+  .hero-foto {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero-inhoud .hero-tekst {
+    margin-left: 0;
+  }
+
+  .hero-inhoud .hero-knoppen {
+    justify-content: flex-start;
+  }
 }
 
-.stip {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--goud);
-  animation: knipperen 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+
 
 .hero h1 {
   margin-bottom: 24px;
@@ -262,13 +255,6 @@ button:focus-visible {
   animation: omhoog-ver 0.9s var(--rustig) 0.15s backwards;
 }
 
-.goud-verloop {
-  background: linear-gradient(135deg, #d9b566 0%, #f0d999 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
 .hero-tekst {
   max-width: 600px;
   margin: 0 auto 56px;
@@ -276,11 +262,6 @@ button:focus-visible {
   font-size: clamp(1rem, 2.5vw, 1.3rem);
   line-height: 1.6;
   animation: omhoog 0.8s 0.35s backwards;
-}
-
-.nadruk {
-  color: #f3e6d3;
-  font-weight: 500;
 }
 
 .hero-knoppen {
@@ -293,20 +274,18 @@ button:focus-visible {
 
 .knop {
   padding: 16px 40px;
-  border-radius: 100px;
+  border-radius: 8px;
   text-align: center;
   transition: all 0.3s var(--rustig);
 }
 
 .knop-goud {
   background: var(--goud);
-  box-shadow: 0 20px 40px rgba(217, 181, 102, 0.2);
   color: var(--bordeaux);
   font-weight: 700;
 }
 
 .knop-goud:hover {
-  box-shadow: 0 30px 60px rgba(217, 181, 102, 0.3);
   transform: translateY(-4px);
 }
 
@@ -319,29 +298,6 @@ button:focus-visible {
 .knop-licht:hover {
   border-color: rgba(250, 243, 231, 0.2);
   background: rgba(250, 243, 231, 0.08);
-}
-
-.scrollen {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  opacity: 0.4;
-  color: var(--tekst);
-  font-family: var(--letter-code);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  animation: zweven-klein 4s ease-in-out infinite;
-}
-
-.scroll-lijn {
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, var(--goud), transparent);
 }
 
 /* ==================== OVER MIJ ==================== */
@@ -636,6 +592,17 @@ button:focus-visible {
   margin-top: 56px;
 }
 
+/* Gouden knop op een kaartje */
+.werk-tekst .lees-meer {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  background: var(--goud);
+  color: var(--bordeaux);
+  font-weight: 700;
+}
+
 /* ==================== PROJECTEN ==================== */
 .projecten {
   padding: 160px 24px;
@@ -661,11 +628,11 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
-  align-items: center;
+  align-items: start;
 }
 
 /* Bij elk tweede project staat de foto rechts */
-.project:nth-child(even) .project-foto {
+.project:nth-child(even) .project-fotos {
   order: 2;
 }
 
@@ -703,23 +670,6 @@ button:focus-visible {
 
 .project-foto:hover::after {
   opacity: 1;
-}
-
-.info-knop {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 100px;
-  background: var(--goud);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  color: var(--bordeaux);
-  font-size: 0.85rem;
-  font-weight: 600;
 }
 
 .project-soort {
@@ -786,6 +736,73 @@ button:focus-visible {
 
 .live-link:hover {
   gap: 12px;
+}
+
+/* Kleine foto's onder de grote foto */
+.kleine-fotos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.kleine-fotos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Wanneer, gemaakt en voor wie */
+.feiten {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin-bottom: 20px;
+}
+
+.feiten dt {
+  color: var(--goud);
+}
+
+.project-tekst p {
+  margin-bottom: 16px;
+  color: var(--tekst);
+}
+
+.punten {
+  margin-bottom: 24px;
+  color: var(--tekst);
+}
+
+.punten li::before {
+  content: "• ";
+  color: var(--goud);
+}
+
+/* De grote foto als je op een foto klikt */
+.groot {
+  margin: auto;
+  border: 0;
+  background: none;
+}
+
+.groot::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.groot img {
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.groot button {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  color: var(--creme);
+  font-size: 2rem;
 }
 
 /* ==================== CONTACT ==================== */
@@ -927,208 +944,6 @@ button:focus-visible {
   gap: 24px;
 }
 
-/* ==================== POP-UP ==================== */
-.popup {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  padding: 24px;
-  border: 0;
-  background: rgba(0, 0, 0, 0.6);
-  color: var(--creme);
-  font-family: system-ui, sans-serif;
-}
-
-.popup::backdrop {
-  background: none;
-}
-
-/* Alleen flex als hij open is, anders blijft de pop-up altijd zichtbaar */
-.popup[open] {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: verschijnen 0.3s;
-}
-
-.popup-kaart {
-  width: 100%;
-  max-width: 920px;
-  padding: 28px;
-  border-radius: 18px;
-  background: #38101b;
-  box-shadow: 0 10px 40px rgba(42, 10, 18, 0.6);
-  animation: omhoog 0.3s;
-}
-
-.popup-inhoud {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.popup-foto {
-  position: relative;
-  flex: 1 1 60%;
-  min-height: 380px;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.popup-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pijl {
-  position: absolute;
-  top: 50%;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.75);
-  transform: translateY(-50%);
-}
-
-.pijl-links {
-  left: 16px;
-}
-
-.pijl-rechts {
-  right: 16px;
-}
-
-.teller {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-  transform: translateX(-50%);
-}
-
-.popup-tekst {
-  flex: 1 1 40%;
-}
-
-.popup-kop {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.popup-kop h2 {
-  font-family: var(--letter-titel);
-  font-size: 1.6rem;
-  font-weight: 600;
-}
-
-#popup-soort {
-  margin: 8px 0 16px;
-  color: var(--tekst);
-}
-
-.popup-sluiten {
-  color: var(--tekst);
-  font-size: 1.1rem;
-}
-
-/* Wanneer, met wie en voor wie het project is gemaakt */
-.popup-feiten {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 14px;
-  margin-bottom: 16px;
-  font-size: 0.9rem;
-}
-
-.popup-feiten dt {
-  color: var(--goud);
-}
-
-.popup-feiten dd {
-  margin: 0;
-  color: var(--creme);
-}
-
-#popup-omschrijving {
-  color: #e3d0c6;
-  line-height: 1.6;
-}
-
-#popup-punten {
-  margin-top: 12px;
-  color: var(--tekst);
-}
-
-#popup-punten li {
-  margin-bottom: 6px;
-}
-
-#popup-punten li::before {
-  content: "• ";
-}
-
-.popup-knoppen {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-top: 18px;
-}
-
-.dia-rij {
-  display: flex;
-  gap: 12px;
-}
-
-.dia-knop {
-  padding: 10px 18px;
-  border: 1px solid rgba(217, 181, 102, 0.4);
-  border-radius: 12px;
-  background: #4a1423;
-  font-family: var(--letter-tekst);
-  font-weight: 600;
-}
-
-.dia-knop.aan {
-  background: #6b1f33;
-}
-
-.dia-bediening {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--tekst);
-  font-family: var(--letter-tekst);
-  font-weight: 600;
-}
-
-.dia-bediening[hidden] {
-  display: none;
-}
-
-.dia-bediening button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(217, 181, 102, 0.4);
-  border-radius: 12px;
-  color: var(--creme);
-}
-
-#popup-live {
-  display: inline-block;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: #4a1423;
-  color: var(--goud);
-}
-
 /* ==================== ANIMATIES ====================
    Onderdelen zijn eerst onzichtbaar. JavaScript geeft een sectie
    de class "in-beeld" als je erheen scrolt. Dan komen ze tevoorschijn.
@@ -1197,10 +1012,6 @@ button:focus-visible {
   50% { transform: translateY(-8px); }
 }
 
-@keyframes zweven-klein {
-  50% { transform: translateY(-10px); }
-}
-
 /* ==================== TABLET EN TELEFOON ==================== */
 @media (max-width: 767px) {
   .menu-links {
@@ -1209,6 +1020,7 @@ button:focus-visible {
 
   .menu-knop {
     display: block;
+    margin-left: auto;
     padding: 8px;
     font-size: 1.4rem;
     color: var(--goud);
@@ -1246,7 +1058,7 @@ button:focus-visible {
 
 @media (max-width: 768px) {
   .hero {
-    padding: 100px 20px 120px;
+    padding: 100px 20px 60px;
   }
 
   .hero-knoppen {
@@ -1283,30 +1095,12 @@ button:focus-visible {
     object-position: center top;
   }
 
-  .project:nth-child(even) .project-foto {
+  .project:nth-child(even) .project-fotos {
     order: 0;
   }
 
   .project-foto {
     min-height: 220px;
-  }
-
-  .popup-kaart {
-    max-height: 90vh;
-    padding: 20px;
-    overflow-y: auto;
-  }
-
-  /* Op een telefoon staat de foto boven de tekst */
-  .popup-inhoud {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .popup-foto {
-    flex: none;
-    height: 200px;
-    min-height: 0;
   }
 
   .onderkant {
@@ -1329,7 +1123,7 @@ button:focus-visible {
 
 @media (max-width: 480px) {
   .hero {
-    padding: 90px 16px 110px;
+    padding: 90px 16px 60px;
   }
 
   .sectie {
@@ -1344,10 +1138,6 @@ button:focus-visible {
 
   .foto img {
     min-height: 260px;
-  }
-
-  .popup-kaart {
-    padding: 16px;
   }
 }
 
